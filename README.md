@@ -9,7 +9,7 @@ pnpm install
 pnpm dev
 ```
 
-Astro prints the local development URL, normally `http://localhost:4321/product-accessibility-reviews/`.
+Astro prints the local development URL, normally `http://localhost:4321/`.
 
 ```sh
 pnpm check    # Astro and TypeScript diagnostics
@@ -47,6 +47,8 @@ The GitHub Actions workflow in `.github/workflows/deploy.yml` checks, builds, an
 
 In the repository's **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. Push the workflow and site files to `main` to trigger the first deployment.
 
-The deployed URL is `https://designerzen.github.io/product-accessibility-reviews/`. Astro's `site` and `base` settings are configured for that address. Internal navigation uses `import.meta.env.BASE_URL`; the ROLI review uses image links relative to its review route so images also work beneath the repository prefix.
+The GitHub Pages URL is `https://designerzen.github.io/product-accessibility-reviews/`. The workflow sets `SITE_URL` and `BASE_PATH` for that address. Internal navigation uses `import.meta.env.BASE_URL`; the ROLI review uses image links relative to its review route so images also work beneath the repository prefix.
 
-For another static host, run `pnpm build` and deploy `dist/`. Update `site` and `base` in `astro.config.mjs` if the hosting URL changes.
+For Cloudflare Pages, use `pnpm build` as the build command and `dist` as the output directory. The default build serves at the root of `https://product-accessibility-reviews.pages.dev/`; no base-path environment variable is needed. Redeploy after changing these settings or the Astro configuration.
+
+For another static host, run `pnpm build` and deploy `dist/`. Set `SITE_URL` to the production origin and, only when hosting under a subdirectory, set `BASE_PATH` to that directory (for example `/product-accessibility-reviews`).

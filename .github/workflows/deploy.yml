@@ -20,6 +20,9 @@ jobs:
         uses: actions/checkout@v7
       - name: Install, check, build, and upload site
         uses: withastro/action@v6
+        env:
+          SITE_URL: https://designerzen.github.io
+          BASE_PATH: /product-accessibility-reviews
         with:
           node-version: 24
           package-manager: pnpm@12.15.0
