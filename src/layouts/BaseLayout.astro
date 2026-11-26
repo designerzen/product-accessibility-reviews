@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Product accessibility reviews',
+  description = 'Product accessibility reviews, with practical findings and the context behind them.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#142c29" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header shell">
+      <a class="wordmark" href="/" aria-label="Product accessibility reviews — home">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>Product accessibility<br /><strong>Reviews</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/#reviews">Browse reviews</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer shell">
+      <p>Product accessibility reviews</p>
+      <p>Better access. More informed choices.</p>
+    </footer>
+  </body>
+</html>

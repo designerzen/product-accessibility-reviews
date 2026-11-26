@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, getPublishedReviews } from '../lib/reviews';
+const reviews = await getPublishedReviews();
+---
+<BaseLayout>
+  <section class="hero shell" aria-labelledby="page-title">
+    <p class="eyebrow">A closer look at digital products</p>
+    <h1 id="page-title">Accessibility,<br /><span>in practice.</span></h1>
+    <p class="hero-description">A place for product accessibility reviews. Explore what works, where barriers appear, and what could be better.</p>
+    <a class="button" href="#reviews">Explore the reviews</a>
+    <div class="hero-note"><span aria-hidden="true">↳</span> Clear findings. Useful context. People first.</div>
+  </section>
+  <section id="reviews" class="reviews-section" aria-labelledby="reviews-title">
+    <div class="shell">
+      <div class="section-heading">
+        <div><p class="eyebrow">The review library</p><h2 id="reviews-title">Product reviews</h2></div>
+        <p class="count">{reviews.length} {reviews.length === 1 ? 'review' : 'reviews'}</p>
+      </div>
+      {reviews.length === 0 ? (
+        <div class="empty-state">
+          <span class="empty-mark" aria-hidden="true">+</span>
+          <div><h3>The first review is on its way.</h3><p>Product findings and recommendations will appear here as reviews are published.</p></div>
+        </div>
+      ) : (
+        <div class="review-grid">
+          {reviews.map(({ id, data }) => (
+            <article class="review-card">
+              <p class="eyebrow">{data.category ?? 'Product review'}</p>
+              <h3><a href={`/reviews/${id}/`}>{data.title}</a></h3>
+              <p>{data.description}</p>
+              <p class="review-meta">{data.product} · <time datetime={data.reviewedAt.toISOString()}>{formatDate(data.reviewedAt)}</time></p>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

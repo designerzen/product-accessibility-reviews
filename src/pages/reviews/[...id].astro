@@ -1,0 +1,36 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getPublishedReviews } from '../../lib/reviews';
+
+export async function getStaticPaths() {
+  return (await getPublishedReviews()).map((review) => ({
+    params: { id: review.id }, props: { review },
+  }));
+}
+interface Props { review: CollectionEntry<'reviews'>; }
+const { review } = Astro.props;
+const { data } = review;
+const { Content, headings } = await render(review);
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+<BaseLayout title={`${data.title} | Product accessibility reviews`} description={data.description}>
+  <article class="shell review-page">
+    <a class="back-link" href="/#reviews">All product reviews</a>
+    <header class="review-header">
+      <p class="eyebrow">{data.category ?? 'Product review'}</p>
+      <h1>{data.title}</h1>
+      <p class="review-intro">{data.description}</p>
+      <dl class="review-facts">
+        <div><dt>Product</dt><dd>{data.productUrl ? <a href={data.productUrl}>{data.product}</a> : data.product}</dd></div>
+        <div><dt>Reviewed</dt><dd><time datetime={data.reviewedAt.toISOString()}>{formatDate(data.reviewedAt)}</time></dd></div>
+        {data.version && <div><dt>Version tested</dt><dd>{data.version}</dd></div>}
+      </dl>
+    </header>
+    {data.summary && <section class="summary" aria-labelledby="summary-title"><h2 id="summary-title">At a glance</h2><p>{data.summary}</p></section>}
+    <div class:list={['article-grid', { 'has-toc': sections.length > 0 }]}>
+      {sections.length > 0 && <nav class="table-of-contents" aria-label="In this review"><h2>In this review</h2><ul>{sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul></nav>}
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+</BaseLayout>
