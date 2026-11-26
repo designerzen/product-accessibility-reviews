@@ -15,26 +15,61 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#142c29" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbfcf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1615" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
     <link rel="preload" href={`${import.meta.env.BASE_URL}fonts/allo/AlloVariable.woff2`} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
+    <script is:inline>
+      // Apply a saved theme before first paint. Without a saved choice, CSS follows the system setting.
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header shell">
-      <a class="wordmark" href={import.meta.env.BASE_URL} aria-label="Product accessibility reviews — home">
+      <a class="wordmark" href={import.meta.env.BASE_URL}>
         <span class="brand-mark" aria-hidden="true">✓</span>
         <span>Product accessibility<br /><strong>Reviews</strong></span>
       </a>
-      <nav aria-label="Main navigation">
-        <a href={`${import.meta.env.BASE_URL}#reviews`}>Browse reviews</a>
-      </nav>
+      <div class="header-actions">
+        <nav aria-label="Main">
+          <a href={`${import.meta.env.BASE_URL}#reviews`}>Browse reviews</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-pressed="false" hidden>
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span>Dark mode</span>
+        </button>
+      </div>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
-    <footer class="site-footer shell">
-      <p>Product accessibility reviews</p>
-      <p>Better access. More informed choices.</p>
+    <footer class="site-footer">
+      <div class="shell">
+        <p class="footer-title">Product accessibility reviews</p>
+        <p>Better access. More informed choices.</p>
+      </div>
     </footer>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const button = document.querySelector('.theme-toggle');
+        const systemDark = matchMedia('(prefers-color-scheme: dark)');
+        const isDark = () => (root.dataset.theme || (systemDark.matches ? 'dark' : 'light')) === 'dark';
+        const sync = () => button.setAttribute('aria-pressed', String(isDark()));
+        button.addEventListener('click', () => {
+          const theme = isDark() ? 'light' : 'dark';
+          root.dataset.theme = theme;
+          try { localStorage.setItem('theme', theme); } catch {}
+          sync();
+        });
+        systemDark.addEventListener('change', sync);
+        button.hidden = false;
+        sync();
+      })();
+    </script>
   </body>
 </html>

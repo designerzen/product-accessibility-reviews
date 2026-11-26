@@ -6,7 +6,7 @@ const reviews = await getPublishedReviews();
 <BaseLayout>
   <section class="hero shell" aria-labelledby="page-title">
     <p class="eyebrow">A closer look at digital products</p>
-    <h1 id="page-title">Accessibility,<br /><span>in practice.</span></h1>
+    <h1 id="page-title">Accessibility, <span>in practice.</span></h1>
     <p class="hero-description">A place for product accessibility reviews. Explore what works, where barriers appear, and what could be better.</p>
     <a class="button" href="#reviews">Explore the reviews</a>
     <div class="hero-note"><span aria-hidden="true">↳</span> Clear findings. Useful context. People first.</div>
@@ -29,7 +29,7 @@ const reviews = await getPublishedReviews();
               <p class="eyebrow">{data.category ?? 'Product review'}</p>
               <h3><a href={`${import.meta.env.BASE_URL}reviews/${id}/`}>{data.title}</a></h3>
               <p>{data.description}</p>
-              <p class="review-meta">{data.product} · <time datetime={data.reviewedAt.toISOString()}>{formatDate(data.reviewedAt)}</time></p>
+              <p class="review-meta"><span>{data.product} · <time datetime={data.reviewedAt.toISOString()}>{formatDate(data.reviewedAt)}</time></span></p>
             </article>
           ))}
         </div>
