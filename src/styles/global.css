@@ -1,8 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@font-face {
+  font-family: 'Allo';
+  src: url('/fonts/allo/AlloVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: 'Allo', system-ui, sans-serif;
+  font-optical-sizing: auto;
   color: #142c29;
   background: #fff;
   font-synthesis: none;
@@ -20,7 +27,7 @@ a:hover { text-decoration-thickness: .15em; }
 :focus-visible { outline: 3px solid #2164c5; outline-offset: 5px; }
 main:focus { outline: none; }
 h1, h2, h3, p { margin-top: 0; }
-h1, h2, h3 { font-family: 'Manrope', system-ui, sans-serif; line-height: 1.15; }
+h1, h2, h3 { font-family: inherit; line-height: 1.15; }
 h1 { font-size: clamp(2.75rem, 7.5vw, 6.5rem); letter-spacing: -.065em; font-weight: 600; margin-bottom: 1.8rem; }
 h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.045em; font-weight: 600; }
 h3 { font-size: 1.35rem; letter-spacing: -.025em; }
@@ -82,6 +89,8 @@ h3 { font-size: 1.35rem; letter-spacing: -.025em; }
 .prose p, .prose li { line-height: 1.8; }
 .prose li + li { margin-top: .5rem; }
 .prose img { max-width: 100%; height: auto; }
+.prose .email-image { width: 100%; margin: 1.5rem 0; }
+.prose .email-image img { display: block; width: 100%; }
 .prose pre { overflow-x: auto; padding: 1rem; border-radius: .3rem; }
 .prose blockquote { border-left: 3px solid #577b28; padding-left: 1.25rem; margin-inline: 0; color: var(--muted); }
 .prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
