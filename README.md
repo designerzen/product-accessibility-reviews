@@ -9,7 +9,7 @@ pnpm install
 pnpm dev
 ```
 
-Astro prints the local development URL, normally `http://localhost:4321`.
+Astro prints the local development URL, normally `http://localhost:4321/product-accessibility-reviews/`.
 
 ```sh
 pnpm check    # Astro and TypeScript diagnostics
@@ -43,4 +43,10 @@ The scaffold includes semantic landmarks, a skip link, visible keyboard focus, r
 
 ## Deploy
 
-Run `pnpm build` and deploy `dist/` to a static host. Set `site` in `astro.config.mjs` to the production URL when a domain is chosen.
+The GitHub Actions workflow in `.github/workflows/deploy.yml` checks, builds, and deploys the site to GitHub Pages on pushes to `main`. It can also be run manually from the Actions tab. The build uses Node.js 24 and pnpm 12.15.0.
+
+In the repository's **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. Push the workflow and site files to `main` to trigger the first deployment.
+
+The deployed URL is `https://designerzen.github.io/product-accessibility-reviews/`. Astro's `site` and `base` settings are configured for that address. Internal navigation uses `import.meta.env.BASE_URL`; the ROLI review uses image links relative to its review route so images also work beneath the repository prefix.
+
+For another static host, run `pnpm build` and deploy `dist/`. Update `site` and `base` in `astro.config.mjs` if the hosting URL changes.

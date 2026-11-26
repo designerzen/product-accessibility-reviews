@@ -16,7 +16,7 @@ const sections = headings.filter(({ depth }) => depth === 2);
 ---
 <BaseLayout title={`${data.title} | Product accessibility reviews`} description={data.description}>
   <article class="shell review-page">
-    <a class="back-link" href="/#reviews">All product reviews</a>
+    <a class="back-link" href={`${import.meta.env.BASE_URL}#reviews`}>All product reviews</a>
     <header class="review-header">
       <p class="eyebrow">{data.category ?? 'Product review'}</p>
       <h1>{data.title}</h1>

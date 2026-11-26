@@ -27,7 +27,7 @@ const reviews = await getPublishedReviews();
           {reviews.map(({ id, data }) => (
             <article class="review-card">
               <p class="eyebrow">{data.category ?? 'Product review'}</p>
-              <h3><a href={`/reviews/${id}/`}>{data.title}</a></h3>
+              <h3><a href={`${import.meta.env.BASE_URL}reviews/${id}/`}>{data.title}</a></h3>
               <p>{data.description}</p>
               <p class="review-meta">{data.product} · <time datetime={data.reviewedAt.toISOString()}>{formatDate(data.reviewedAt)}</time></p>
             </article>

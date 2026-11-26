@@ -16,19 +16,19 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#142c29" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/fonts/allo/AlloVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link rel="preload" href={`${import.meta.env.BASE_URL}fonts/allo/AlloVariable.woff2`} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header shell">
-      <a class="wordmark" href="/" aria-label="Product accessibility reviews — home">
+      <a class="wordmark" href={import.meta.env.BASE_URL} aria-label="Product accessibility reviews — home">
         <span class="brand-mark" aria-hidden="true">✓</span>
         <span>Product accessibility<br /><strong>Reviews</strong></span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="/#reviews">Browse reviews</a>
+        <a href={`${import.meta.env.BASE_URL}#reviews`}>Browse reviews</a>
       </nav>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
