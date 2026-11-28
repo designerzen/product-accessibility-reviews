@@ -107,7 +107,8 @@ p { text-wrap: pretty; }
 .site-header { min-height: 6.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; flex-wrap: wrap; padding-block: 1rem; border-bottom: 1px solid var(--line); }
 .wordmark { display: flex; gap: .85rem; align-items: center; text-decoration: none; font-size: .9rem; line-height: 1.35; padding-block: .25rem; }
 .wordmark strong { font-size: 1.1rem; font-weight: 700; }
-.brand-mark { flex-shrink: 0; display: grid; place-items: center; background: var(--brand); color: var(--brand-ink); border-radius: .75rem; width: 2.8rem; height: 2.8rem; font-size: 1.6rem; }
+.rix-logo-frame { flex-shrink: 0; display: grid; place-items: center; padding: .75rem; background: #142c29; border: 1px solid var(--line-strong); border-radius: .5rem; }
+.rix-logo { display: block; width: 6.25rem; height: auto; }
 .header-actions { display: flex; align-items: center; gap: .5rem 1.25rem; flex-wrap: wrap; }
 .site-header nav a { display: inline-block; padding: .65rem .25rem; font-size: .95rem; font-weight: 600; }
 .theme-toggle { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .5rem 1rem; font: inherit; font-size: .95rem; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; cursor: pointer; }
@@ -263,7 +264,8 @@ p { text-wrap: pretty; }
 }
 
 .site-footer { margin-top: auto; border-top: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
-.site-footer .shell { display: flex; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; padding-block: 2rem; }
+.site-footer .shell { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; flex-wrap: wrap; padding-block: 2rem; }
+.footer-brand { max-width: 100%; }
 .site-footer p { margin: 0; }
 .footer-title { font-weight: 600; color: var(--text); }
 
@@ -317,7 +319,8 @@ p { text-wrap: pretty; }
   .shell { width: calc(100% - 2rem); }
   .site-header { gap: .75rem; }
   .site-header nav a { font-size: .875rem; }
-  .brand-mark { width: 2.3rem; height: 2.3rem; }
+  .rix-logo { width: 5rem; }
+  .rix-logo-frame { padding: .6rem; }
   .wordmark { gap: .6rem; font-size: .8rem; }
   .wordmark strong { font-size: 1rem; }
   .theme-toggle { font-size: .875rem; padding-inline: .85rem; }
@@ -333,6 +336,7 @@ p { text-wrap: pretty; }
   .review-card:hover { transform: none; }
 }
 @media (forced-colors: active) {
-  .brand-mark, .button, .review-card, .theme-toggle, .summary, .review-facts > div { border: 1px solid CanvasText; }
+  .rix-logo-frame { forced-color-adjust: none; }
+  .button, .review-card, .theme-toggle, .summary, .review-facts > div { border: 1px solid CanvasText; }
   .theme-icon::after { background: CanvasText; }
 }

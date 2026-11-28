@@ -33,7 +33,7 @@ const {
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header shell">
       <a class="wordmark" href={import.meta.env.BASE_URL}>
-        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span class="rix-logo-frame"><img class="rix-logo" src={`${import.meta.env.BASE_URL}assets/logos/rix.svg`} alt="Rix Inclusive Research" width="1410" height="420" /></span>
         <span>Product accessibility<br /><strong>Reviews</strong></span>
       </a>
       <div class="header-actions">
@@ -51,7 +51,10 @@ const {
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="site-footer">
       <div class="shell">
-        <p class="footer-title">Product accessibility reviews</p>
+        <a class="wordmark footer-brand" href={import.meta.env.BASE_URL}>
+          <span class="rix-logo-frame"><img class="rix-logo" src={`${import.meta.env.BASE_URL}assets/logos/rix.svg`} alt="Rix Inclusive Research" width="1410" height="420" /></span>
+          <span class="footer-title">Product accessibility reviews</span>
+        </a>
         <p>Better access. More informed choices.</p>
       </div>
     </footer>
