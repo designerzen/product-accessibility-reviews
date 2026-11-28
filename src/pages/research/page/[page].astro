@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ResearchRecord from '../../../components/ResearchRecord.astro';
+import ResearchBrowser from '../../../components/ResearchBrowser.astro';
+import { researchRecords, PAGE_SIZE, pageCount } from '../../../lib/corpus';
+export function getStaticPaths() {
+  return Array.from({ length: pageCount }, (_, index) => ({ params: { page: String(index + 1) }, props: { page: index + 1 } }));
+}
+interface Props { page: number; }
+const { page } = Astro.props;
+const records = researchRecords.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+---
+<BaseLayout title={`Research library · page ${page} | Product access & inclusion`}>
+  <section class="shell archive-page">
+    <a class="back-link" href={`${import.meta.env.BASE_URL}research/`}>Research archive</a>
+    <header class="archive-header"><p class="eyebrow">Research discovery</p><h1>Research <span>library.</span></h1><p class="hero-description">{researchRecords.length.toLocaleString('en-GB')} linked research records on product access and inclusion.</p></header>
+    <ResearchBrowser initialPage={page} />
+    <section data-static-results aria-labelledby="static-results-title"><h2 id="static-results-title">Library page {page} of {pageCount}</h2><p>Indexed records have not been individually assessed for peer review, relevance or quality. Read the original paper before using it as evidence.</p><ol class="discovery-list"><!-- All records have a static home, even without JavaScript. -->{records.map((record) => <ResearchRecord record={record} />)}</ol>
+      <nav class="static-pagination" aria-label="Research library pages">{page > 1 && <a rel="prev" href={`${import.meta.env.BASE_URL}research/page/${page - 1}/`}>← Previous</a>}<span>Page {page} of {pageCount}</span>{page < pageCount && <a rel="next" href={`${import.meta.env.BASE_URL}research/page/${page + 1}/`}>Next →</a>}</nav>
+    </section>
+  </section>
+</BaseLayout>

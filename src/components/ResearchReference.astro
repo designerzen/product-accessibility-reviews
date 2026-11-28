@@ -1,0 +1,8 @@
+---
+import { getPaper, referenceNumber } from '../lib/research';
+interface Props { paperId: string; }
+const { paperId } = Astro.props;
+const paper = getPaper(paperId);
+const number = referenceNumber(paperId);
+---
+<sup class="research-reference"><a href={`https://doi.org/${paper.doi}`} aria-label={`Reference ${number}: ${paper.authors} (${paper.year}), ${paper.title}`} title={`${paper.authors} (${paper.year})`}>[{number}]</a></sup>

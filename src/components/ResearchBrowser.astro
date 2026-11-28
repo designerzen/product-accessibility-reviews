@@ -1,0 +1,23 @@
+---
+import { researchRecords, researchTopics, topicCount } from '../lib/corpus';
+interface Props { initialPage?: number; }
+const { initialPage = 1 } = Astro.props;
+---
+<section class="research-browser" aria-labelledby="browse-title" data-research-browser data-source={`${import.meta.env.BASE_URL}research/catalogue.json`} data-base={import.meta.env.BASE_URL} data-initial-page={initialPage}>
+  <h2 id="browse-title">Search the research library</h2>
+  <p>Find papers by title, author, journal, year or DOI. Topic links connect every record to a commentary; they indicate subject relevance, not that the commentary cites that paper.</p>
+  <form class="research-filters" role="search" aria-label="Research library" hidden>
+    <div class="search-field"><label for="research-query">Search papers</label><input id="research-query" name="q" type="search" placeholder="Try screen reader, co-design, RIX…" /></div>
+    <div><label for="research-topic">Topic</label><select id="research-topic" name="topic"><option value="">All topics</option>{researchTopics.map((topic) => <option value={topic.id}>{topic.label} ({topicCount(topic.id).toLocaleString('en-GB')})</option>)}</select></div>
+    <div><label for="research-status">Source status</label><select id="research-status" name="status"><option value="">All records</option><option value="commentary-source">Commentary sources</option><option value="indexed">Indexed records</option></select></div>
+    <div><label for="research-sort">Sort</label><select id="research-sort" name="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></div>
+    <button class="filter-reset" type="reset">Clear filters</button>
+  </form>
+  <p class="search-status" role="status" aria-live="polite" aria-atomic="true" data-results-status>{researchRecords.length.toLocaleString('en-GB')} records. <a href={`${import.meta.env.BASE_URL}research/page/1/`}>Browse every paper, 40 per page →</a></p>
+  <div class="live-results" hidden><ol class="discovery-list" data-results></ol><nav class="search-pagination" aria-label="Search results pages"><button type="button" data-previous>← Previous</button><span data-page-label></span><button type="button" data-next>Next →</button></nav></div>
+  <noscript><p>Browse the <a href={`${import.meta.env.BASE_URL}research/page/1/`}>paginated research library</a> or the topic collections below. Search and filters require JavaScript; all papers remain available without it.</p></noscript>
+</section>
+<script>
+  import { initialiseResearchBrowser } from '../scripts/research-browser';
+  initialiseResearchBrowser();
+</script>

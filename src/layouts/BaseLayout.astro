@@ -6,7 +6,7 @@ interface Props {
 }
 const {
   title = 'Product accessibility reviews',
-  description = 'Product accessibility reviews, with practical findings and the context behind them.',
+  description = 'Research-informed commentaries on product access and inclusion, alongside practical product accessibility reviews.',
 } = Astro.props;
 ---
 <!doctype html>
@@ -38,7 +38,9 @@ const {
       </a>
       <div class="header-actions">
         <nav aria-label="Main">
-          <a href={`${import.meta.env.BASE_URL}#reviews`}>Browse reviews</a>
+          <a href={`${import.meta.env.BASE_URL}#commentaries`}>Commentaries</a>
+          <a href={`${import.meta.env.BASE_URL}research/`} aria-current={Astro.url.pathname.endsWith('/research/') ? 'page' : undefined}>Research archive</a>
+          <a href={`${import.meta.env.BASE_URL}#reviews`}>Product reviews</a>
         </nav>
         <button class="theme-toggle" type="button" aria-pressed="false" hidden>
           <span class="theme-icon" aria-hidden="true"></span>

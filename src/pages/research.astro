@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { commentaries, papers, referenceNumber, topicsForPaper } from '../lib/research';
+import ResearchBrowser from '../components/ResearchBrowser.astro';
+import { researchRecords, researchTopics, topicCount, importMetadata } from '../lib/corpus';
+---
+<BaseLayout title="Research archive | Product access & inclusion" description="Peer-reviewed research on product access, participation, Multimedia Advocacy, digital inclusion and accessible music, with links to related commentaries.">
+  <section class="shell archive-page" aria-labelledby="archive-title">
+    <a class="back-link" href={`${import.meta.env.BASE_URL}#commentaries`}>The commentaries</a>
+    <header class="archive-header">
+      <p class="eyebrow">The evidence behind the ideas</p>
+      <h1 id="archive-title">Research <span>archive.</span></h1>
+      <p class="hero-description">Original papers, useful context and a route back to the topics they inform. Start with a question, then follow the evidence.</p>
+      <p class="archive-scope">{researchRecords.length.toLocaleString('en-GB')} research records · {researchTopics.length} topic collections · {papers.length} commentary sources</p>
+    </header>
+    <nav class="archive-topics" aria-label="Find papers by topic">
+      <h2>Find papers by topic</h2>
+      <ul>{researchTopics.map((topic) => <li><a href={`${import.meta.env.BASE_URL}research/?topic=${topic.id}#browse-title`}>{topic.label} <span class="topic-total">{topicCount(topic.id).toLocaleString('en-GB')}</span></a></li>)}</ul>
+    </nav>
+    <div class="archive-intro"><p>The library combines a large bibliographic discovery collection with the sources checked for our commentaries. Indexed journal records are not individually verified peer-reviewed studies. Every record links to its publisher, metadata source and related commentary topic.</p><p>Reference numbers below match the commentaries’ superscripts. RIX Centre papers are labelled; Jonathan Rix’s participation review is listed separately. Full-text access depends on the publisher.</p></div>
+    <ResearchBrowser />
+    <details class="import-method" id="methodology"><summary>Where the research comes from</summary><p>{importMetadata.method}</p><p>Publication cutoff: {importMetadata.cutoff}. Imported: {importMetadata.importedAt.slice(0, 10)}. {importMetadata.searches.length} searches across {researchTopics.length} topics; {importMetadata.failures.length} failed searches. Topic assignment uses title terms and the originating search. Some matches may need further screening; this is a discovery library, not a systematic evidence review.</p><p>Records classified as commentary sources have an editorial evidence summary and limitations below. Indexed records have bibliographic metadata only; their findings have not been summarised or endorsed.</p><p><a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/">Crossref API documentation</a> · <a href={`${import.meta.env.BASE_URL}research/catalogue.json`} download>Download the research catalogue (JSON)</a> · <a href={`${import.meta.env.BASE_URL}research/provenance.json`} download>Download search provenance (JSON)</a></p></details>
+    <section class="paper-library" aria-labelledby="papers-title">
+      <div class="section-heading"><h2 id="papers-title">Sources behind the commentaries</h2><p class="count">{papers.length} papers</p></div>
+      <ol class="paper-list">
+        {papers.map((paper) => (
+          <li id={paper.id} class="paper-entry">
+            <article aria-labelledby={`${paper.id}-title`}>
+              <p class="eyebrow">Reference {referenceNumber(paper.id)} · {paper.year}</p>
+              <h3 id={`${paper.id}-title`}><a href={`https://doi.org/${paper.doi}`}>{paper.title}</a></h3>
+              <p class="paper-authors">{paper.authors}</p>
+              <p class="paper-publication"><cite>{paper.publication}</cite></p>
+              <p class="paper-kind">{paper.kind}</p>
+              {paper.affiliation && <p class="paper-affiliation">{paper.affiliation}</p>}
+              <p>{paper.summary}</p>
+              <p class="paper-limitation"><strong>Reading in context:</strong> {paper.limitation}</p>
+              <div class="paper-links"><a href={`https://doi.org/${paper.doi}`}>Publisher record · DOI: {paper.doi}</a>{paper.openUrl && <a href={paper.openUrl}>Read article or manuscript{paper.openUrl.includes('.pdf') || paper.openUrl.includes('pdfdirect') ? ' (PDF)' : ''} →</a>}</div>
+              <div class="related-topics"><span>Related commentaries</span><ul>{topicsForPaper(paper.id).map((commentary) => <li><a href={`${import.meta.env.BASE_URL}#${commentary.id}`}>{commentary.topic} →</a></li>)}</ul></div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="topic-directory" aria-labelledby="topic-directory-title"><h2 id="topic-directory-title">Papers by topic</h2><div class="topic-directory-grid">{commentaries.map((commentary) => <section id={`topic-${commentary.id}`}><h3>{commentary.topic}</h3><ul>{papers.filter((paper) => topicsForPaper(paper.id).includes(commentary)).map((paper) => <li><a href={`#${paper.id}`}>[{referenceNumber(paper.id)}] {paper.title}</a></li>)}</ul><a href={`${import.meta.env.BASE_URL}#${commentary.id}`}>Read the commentary →</a></section>)}</div></section>
+  </section>
+</BaseLayout>
